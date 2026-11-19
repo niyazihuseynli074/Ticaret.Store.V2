@@ -11,9 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as FavorilerRouteImport } from './routes/favoriler'
 import { Route as HaqqimizdaRouteImport } from './routes/haqqimizda'
 import { Route as KalkulyatorRouteImport } from './routes/kalkulyator'
 import { Route as MehsullarRouteImport } from './routes/mehsullar'
+import { Route as SebetRouteImport } from './routes/sebet'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FavorilerRoute = FavorilerRouteImport.update({
+  id: '/favoriler',
+  path: '/favoriler',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HaqqimizdaRoute = HaqqimizdaRouteImport.update({
@@ -40,44 +47,78 @@ const MehsullarRoute = MehsullarRouteImport.update({
   path: '/mehsullar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SebetRoute = SebetRouteImport.update({
+  id: '/sebet',
+  path: '/sebet',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/favoriler': typeof FavorilerRoute
   '/haqqimizda': typeof HaqqimizdaRoute
   '/kalkulyator': typeof KalkulyatorRoute
   '/mehsullar': typeof MehsullarRoute
+  '/sebet': typeof SebetRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/favoriler': typeof FavorilerRoute
   '/haqqimizda': typeof HaqqimizdaRoute
   '/kalkulyator': typeof KalkulyatorRoute
   '/mehsullar': typeof MehsullarRoute
+  '/sebet': typeof SebetRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/favoriler': typeof FavorilerRoute
   '/haqqimizda': typeof HaqqimizdaRoute
   '/kalkulyator': typeof KalkulyatorRoute
   '/mehsullar': typeof MehsullarRoute
+  '/sebet': typeof SebetRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/haqqimizda' | '/kalkulyator' | '/mehsullar'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/favoriler'
+    | '/haqqimizda'
+    | '/kalkulyator'
+    | '/mehsullar'
+    | '/sebet'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/haqqimizda' | '/kalkulyator' | '/mehsullar'
+  to:
+    | '/'
+    | '/admin'
+    | '/favoriler'
+    | '/haqqimizda'
+    | '/kalkulyator'
+    | '/mehsullar'
+    | '/sebet'
   id:
-    '__root__' | '/' | '/admin' | '/haqqimizda' | '/kalkulyator' | '/mehsullar'
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/favoriler'
+    | '/haqqimizda'
+    | '/kalkulyator'
+    | '/mehsullar'
+    | '/sebet'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  FavorilerRoute: typeof FavorilerRoute
   HaqqimizdaRoute: typeof HaqqimizdaRoute
   KalkulyatorRoute: typeof KalkulyatorRoute
   MehsullarRoute: typeof MehsullarRoute
+  SebetRoute: typeof SebetRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -94,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/favoriler': {
+      id: '/favoriler'
+      path: '/favoriler'
+      fullPath: '/favoriler'
+      preLoaderRoute: typeof FavorilerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/haqqimizda': {
@@ -117,15 +165,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MehsullarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sebet': {
+      id: '/sebet'
+      path: '/sebet'
+      fullPath: '/sebet'
+      preLoaderRoute: typeof SebetRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  FavorilerRoute: FavorilerRoute,
   HaqqimizdaRoute: HaqqimizdaRoute,
   KalkulyatorRoute: KalkulyatorRoute,
   MehsullarRoute: MehsullarRoute,
+  SebetRoute: SebetRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

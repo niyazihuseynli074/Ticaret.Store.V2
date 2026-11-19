@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, X, Zap } from "lucide-react";
+import { Heart, Menu, ShoppingCart, X, Zap } from "lucide-react";
+import { useShop } from "@/lib/shop";
 import { useState } from "react";
 const nav = [
   { to: "/", label: "Ana Səhifə" },
@@ -9,6 +10,8 @@ const nav = [
 ] as const;
 export function Header() {
   const [open, setOpen] = useState(false);
+  const { fav, cart } = useShop();
+  const badge = (n: number) => n > 0 ? <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1 text-xs font-bold text-destructive-foreground">{n}</span> : null;
   const linkCls = "rounded-md px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground";
   const active = { className: "rounded-md px-3 py-2 text-sm font-medium bg-secondary text-foreground" };
   return (
@@ -21,8 +24,12 @@ export function Header() {
         <nav className="hidden gap-1 md:flex">
           {nav.map((n) => <Link key={n.to} to={n.to} activeOptions={{ exact: true }} className={linkCls} activeProps={active}>{n.label}</Link>)}
         </nav>
+        <div className="flex items-center gap-2">
+        <Link to="/favoriler" aria-label="Favorilər" className="relative rounded-md p-2 hover:bg-secondary"><Heart className="h-5 w-5" />{badge(fav.length)}</Link>
+        <Link to="/sebet" aria-label="Səbət" className="relative rounded-md p-2 hover:bg-secondary"><ShoppingCart className="h-5 w-5" />{badge(cart.length)}</Link>
         <Link to="/admin" className="hidden rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 md:inline-block">Daxil ol</Link>
         <button aria-label="Menyu" onClick={() => setOpen(!open)} className="rounded-md border border-border p-2 md:hidden">{open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
+        </div>
       </div>
       {open && (
         <nav className="flex flex-col gap-1 border-t border-border px-4 py-3 md:hidden">
