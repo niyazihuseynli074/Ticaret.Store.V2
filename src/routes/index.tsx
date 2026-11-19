@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { categories, products } from "@/data/products";
+import { categories, defaultCategory, plural, products } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 import computer from "@/assets/hero-computer.jpg";
 import camera from "@/assets/hero-camera.jpg";
@@ -8,7 +8,6 @@ import keyboard from "@/assets/hero-keyboard.jpg";
 import tablet from "@/assets/hero-tablet.jpg";
 import phone from "@/assets/hero-phone.jpg";
 const slides = [computer, camera, keyboard, tablet, phone];
-const plural: Record<string, string> = { Kompüter: "Kompüterlər", Telefon: "Telefonlar", Tablet: "Planşetlər", Klaviatura: "Klaviaturalar", Kamera: "Kameralar", Saat: "Saatlar" };
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title: "Ticaret Electronics — Ana Səhifə" },
@@ -20,7 +19,9 @@ export const Route = createFileRoute("/")({
 });
 function Index() {
   const [i, setI] = useState(0);
+  const [cat, setCat] = useState<string>(defaultCategory);
   useEffect(() => { const t = setInterval(() => setI((x) => (x + 1) % slides.length), 4000); return () => clearInterval(t); }, []);
+  const list = products.filter((p) => p.category === cat);
   return (
     <div>
       <section className="relative overflow-hidden">
@@ -39,14 +40,18 @@ function Index() {
       </section>
       <section className="mx-auto max-w-7xl px-4 pt-14">
         <h2 className="font-display text-3xl font-bold">Məhsullar</h2>
-        {categories.map((c) => (
-          <div key={c} className="pt-10">
-            <h3 className="mb-6 text-xl font-bold">{plural[c] ?? c}</h3>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {products.filter((p) => p.category === c).map((p) => <ProductCard key={p.id} p={p} />)}
-            </div>
-          </div>
-        ))}
+        <div className="mt-6 flex flex-wrap gap-2">
+          {categories.map((c) => (
+            <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
+              className={`rounded-full px-5 py-2 text-sm font-semibold transition ${cat === c ? "bg-primary text-primary-foreground" : "border border-border bg-secondary text-secondary-foreground hover:border-primary/60"}`}>
+              {c}
+            </button>
+          ))}
+        </div>
+        <h3 className="mt-10 font-display text-2xl font-bold">{plural[cat] ?? cat}</h3>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {list.map((p) => <ProductCard key={p.id} p={p} />)}
+        </div>
       </section>
     </div>
   );
