@@ -27,7 +27,7 @@ function Calc() {
         </label>
         <label className="block text-sm">İlkin ödəniş (₼)<input type="number" min={0} value={down} onChange={(e) => setDown(+e.target.value)} className={field} /></label>
         <div className="rounded-lg bg-secondary p-4">
-          <p className="text-sm text-muted-foreground">Aylıq ödəniş</p><p className="text-2xl font-bold text-primary">{azn(monthly)}</p>
+          <p className="text-sm text-muted-foreground">Aylıq ödəniş</p><p className="text-2xl font-bold text-foreground">{azn(monthly)}</p>
         </div>
         <div className="rounded-lg bg-secondary p-4">
           <p className="text-sm text-muted-foreground">Ümumi məbləğ</p><p className="text-2xl font-bold">{azn(price)}</p>
