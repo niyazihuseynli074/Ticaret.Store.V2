@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { categories, defaultCategory, plural, products } from "@/data/products";
+import { categories, plural, products } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 import computer from "@/assets/hero-computer.jpg";
 import camera from "@/assets/hero-camera.jpg";
@@ -19,9 +19,9 @@ export const Route = createFileRoute("/")({
 });
 function Index() {
   const [i, setI] = useState(0);
-  const [cat, setCat] = useState<string>(defaultCategory);
+  const [cat, setCat] = useState<string>("Hamısı");
   useEffect(() => { const t = setInterval(() => setI((x) => (x + 1) % slides.length), 4000); return () => clearInterval(t); }, []);
-  const list = products.filter((p) => p.category === cat);
+  const list = cat === "Hamısı" ? products : products.filter((p) => p.category === cat);
   return (
     <div>
       <section className="relative overflow-hidden">
@@ -41,6 +41,10 @@ function Index() {
       <section className="mx-auto max-w-7xl px-4 pt-14">
         <h2 className="font-display text-3xl font-bold">Məhsullar</h2>
         <div className="mt-6 flex flex-wrap gap-2">
+          <button onClick={() => setCat("Hamısı")} aria-pressed={cat === "Hamısı"}
+            className={`rounded-full px-5 py-2 text-sm font-semibold transition ${cat === "Hamısı" ? "bg-primary text-primary-foreground" : "border border-border bg-secondary text-secondary-foreground hover:border-primary/60"}`}>
+            Hamısı
+          </button>
           {categories.map((c) => (
             <button key={c} onClick={() => setCat(c)} aria-pressed={cat === c}
               className={`rounded-full px-5 py-2 text-sm font-semibold transition ${cat === c ? "bg-primary text-primary-foreground" : "border border-border bg-secondary text-secondary-foreground hover:border-primary/60"}`}>
@@ -48,7 +52,7 @@ function Index() {
             </button>
           ))}
         </div>
-        <h3 className="mt-10 font-display text-2xl font-bold">{plural[cat] ?? cat}</h3>
+        <h3 className="mt-10 font-display text-2xl font-bold">{cat === "Hamısı" ? "Bütün məhsullar" : plural[cat] ?? cat}</h3>
         <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {list.map((p) => <ProductCard key={p.id} p={p} />)}
         </div>

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { categories, defaultCategory, plural, products } from "@/data/products";
+import { categories, plural, products } from "@/data/products";
 import { ProductCard } from "@/components/ProductCard";
 export const Route = createFileRoute("/mehsullar")({
   head: () => ({ meta: [
@@ -14,11 +14,13 @@ export const Route = createFileRoute("/mehsullar")({
 });
 function Products() {
   const [q, setQ] = useState("");
-  const [cat, setCat] = useState<string>(defaultCategory);
+  const [cat, setCat] = useState<string>("Hamısı");
   const searching = q.trim().length > 0;
   const list = searching
     ? products.filter((p) => (p.name + p.category).toLowerCase().includes(q.trim().toLowerCase()))
-    : products.filter((p) => p.category === cat);
+    : cat === "Hamısı"
+      ? products
+      : products.filter((p) => p.category === cat);
   return (
     <div className="mx-auto max-w-7xl px-4 py-14">
       <h1 className="font-display text-4xl font-bold">Məhsullar</h1>
@@ -27,6 +29,10 @@ function Products() {
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Məhsul axtar..." className="w-full rounded-lg border border-input bg-card py-3 pl-10 pr-4 outline-none focus:border-primary" />
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
+        <button onClick={() => { setCat("Hamısı"); setQ(""); }} aria-pressed={cat === "Hamısı" && !searching}
+          className={`rounded-full px-5 py-2 text-sm font-semibold transition ${cat === "Hamısı" && !searching ? "bg-primary text-primary-foreground" : "border border-border bg-secondary text-secondary-foreground hover:border-primary/60"}`}>
+          Hamısı
+        </button>
         {categories.map((c) => (
           <button key={c} onClick={() => { setCat(c); setQ(""); }} aria-pressed={cat === c && !searching}
             className={`rounded-full px-5 py-2 text-sm font-semibold transition ${cat === c && !searching ? "bg-primary text-primary-foreground" : "border border-border bg-secondary text-secondary-foreground hover:border-primary/60"}`}>
@@ -34,7 +40,7 @@ function Products() {
           </button>
         ))}
       </div>
-      <h2 className="mt-10 font-display text-2xl font-bold">{searching ? "Nəticələr" : plural[cat] ?? cat}</h2>
+      <h2 className="mt-10 font-display text-2xl font-bold">{searching ? "Nəticələr" : cat === "Hamısı" ? "Bütün məhsullar" : plural[cat] ?? cat}</h2>
       <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{list.map((p) => <ProductCard key={p.id} p={p} />)}</div>
       {list.length === 0 && <p className="mt-10 text-center text-muted-foreground">Heç bir məhsul tapılmadı.</p>}
     </div>

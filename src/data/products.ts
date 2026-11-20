@@ -61,4 +61,4 @@ export const products: Product[] = [
   { id: 20, name: "Garmin Fenix 8", category: "Saat", price: 1999, image: watch3 },
 ];
 
-export const azn = (n: number) => `${n.toLocaleString("az-AZ", { maximumFractionDigits: 2 })} ₼`;
+export const azn = (n: number) => `${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")} ₼`;
