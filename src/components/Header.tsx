@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Heart, Menu, ShoppingCart, X } from "lucide-react";
 import { useShop } from "@/lib/shop";
-import logoUrl from "@/assets/logo.svg";
+import logoAsset from "@/assets/te-logo.png.asset.json";
 import { useState } from "react";
 const nav = [
   { to: "/", label: "Ana Səhifə" },
@@ -19,7 +19,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4">
         <Link to="/" className="flex items-center gap-2">
-          <img src={logoUrl} alt="Ticaret Electronics loqosu" className="h-10 w-10 shrink-0" />
+          <img src={logoAsset.url} alt="Ticaret Electronics loqosu" className="h-10 w-auto shrink-0" />
           <span className="font-display text-xl font-bold">Ticaret Electronics</span>
         </Link>
         <nav className="hidden gap-1 md:flex">
