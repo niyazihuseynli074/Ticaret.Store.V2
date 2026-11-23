@@ -1,8 +1,10 @@
 import { Heart, ShoppingCart } from "lucide-react";
 import { azn, type Product } from "@/data/products";
 import { useShop } from "@/lib/shop";
+import { usePrefs } from "@/lib/prefs";
 export function ProductCard({ p }: { p: Product }) {
   const { fav, cart, toggleFav, addCart } = useShop();
+  const { cat } = usePrefs();
   const isFav = fav.includes(p.id);
   const inCart = cart.includes(p.id);
   const btn = "grid h-9 w-9 place-items-center rounded-full border border-border bg-background/80 backdrop-blur transition hover:scale-110";
@@ -17,10 +19,10 @@ export function ProductCard({ p }: { p: Product }) {
         </button>
       </div>
       <img src={p.image} alt={p.name} loading="lazy" decoding="async" width={800} height={600}
-        className="aspect-[4/3] w-full bg-secondary object-cover" />
-      <div className="p-4">
-        <p className="text-xs uppercase tracking-wider text-muted-foreground">{p.category}</p>
-        <h3 className="mt-1 font-semibold">{p.name}</h3>
+        className="aspect-square w-full bg-secondary object-contain p-3" />
+      <div className="p-3 sm:p-4">
+        <p className="text-xs uppercase tracking-wider text-muted-foreground">{cat(p.category)}</p>
+        <h3 className="mt-1 text-sm font-semibold sm:text-base">{p.name}</h3>
         <p className="mt-2 text-lg font-bold">{azn(p.price)}</p>
       </div>
     </div>
