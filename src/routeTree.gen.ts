@@ -16,6 +16,7 @@ import { Route as HaqqimizdaRouteImport } from './routes/haqqimizda'
 import { Route as KalkulyatorRouteImport } from './routes/kalkulyator'
 import { Route as MehsullarRouteImport } from './routes/mehsullar'
 import { Route as SebetRouteImport } from './routes/sebet'
+import { Route as MehsullarProductIdRouteImport } from './routes/mehsullar_.$productId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const SebetRoute = SebetRouteImport.update({
   path: '/sebet',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MehsullarProductIdRoute = MehsullarProductIdRouteImport.update({
+  id: '/mehsullar_/$productId',
+  path: '/mehsullar/$productId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/kalkulyator': typeof KalkulyatorRoute
   '/mehsullar': typeof MehsullarRoute
   '/sebet': typeof SebetRoute
+  '/mehsullar/$productId': typeof MehsullarProductIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/kalkulyator': typeof KalkulyatorRoute
   '/mehsullar': typeof MehsullarRoute
   '/sebet': typeof SebetRoute
+  '/mehsullar/$productId': typeof MehsullarProductIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/kalkulyator': typeof KalkulyatorRoute
   '/mehsullar': typeof MehsullarRoute
   '/sebet': typeof SebetRoute
+  '/mehsullar_/$productId': typeof MehsullarProductIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/kalkulyator'
     | '/mehsullar'
     | '/sebet'
+    | '/mehsullar/$productId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/kalkulyator'
     | '/mehsullar'
     | '/sebet'
+    | '/mehsullar/$productId'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/kalkulyator'
     | '/mehsullar'
     | '/sebet'
+    | '/mehsullar_/$productId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   KalkulyatorRoute: typeof KalkulyatorRoute
   MehsullarRoute: typeof MehsullarRoute
   SebetRoute: typeof SebetRoute
+  MehsullarProductIdRoute: typeof MehsullarProductIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SebetRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mehsullar_/$productId': {
+      id: '/mehsullar_/$productId'
+      path: '/mehsullar/$productId'
+      fullPath: '/mehsullar/$productId'
+      preLoaderRoute: typeof MehsullarProductIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   KalkulyatorRoute: KalkulyatorRoute,
   MehsullarRoute: MehsullarRoute,
   SebetRoute: SebetRoute,
+  MehsullarProductIdRoute: MehsullarProductIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

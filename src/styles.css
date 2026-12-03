@@ -41,6 +41,9 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-hero-overlay: var(--hero-overlay);
+  --color-hero-border: var(--hero-border);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -76,6 +79,9 @@
 }
 
 :root {
+  --hero-foreground: oklch(0.99 0 0);
+  --hero-overlay: oklch(0.12 0.015 250);
+  --hero-border: oklch(1 0 0 / 55%);
   --radius: 0.625rem;
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);

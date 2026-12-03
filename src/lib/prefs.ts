@@ -23,7 +23,11 @@ const T = {
   heroText: { az: "Ticaret Electronics-də kompüter, telefon, planşet, klaviatura, kamera və saatlar — sərfəli kredit şərtləri ilə.", en: "Computers, phones, tablets, keyboards, cameras and watches at Ticaret Electronics — with easy credit terms.", ru: "Компьютеры, телефоны, планшеты, клавиатуры, камеры и часы в Ticaret Electronics — на выгодных условиях кредита.", tr: "Ticaret Electronics'te bilgisayar, telefon, tablet, klavye, kamera ve saatler — uygun kredi koşullarıyla." },
   seeProducts: { az: "Məhsullara bax", en: "View products", ru: "Смотреть товары", tr: "Ürünlere bak" },
   credit: { az: "Kredit hesabla", en: "Calculate credit", ru: "Рассчитать кредит", tr: "Kredi hesapla" },
-  address: { az: "Ünvan: Masallı rayonu, Çaxırlı kəndi", en: "Address: Chakhirli village, Masalli district", ru: "Адрес: Масаллинский район, село Чахырлы", tr: "Adres: Masallı ilçesi, Çaxırlı köyü" },
+  address: { az: "Azərbaycan, Masallı rayonu, Çaxırlı kəndi", en: "Azerbaijan, Masalli district, Chakhirli village", ru: "Азербайджан, Масаллинский район, село Чахырлы", tr: "Azerbaycan, Masallı ilçesi, Çaxırlı köyü" },
+  details: { az: "Ətraflı öyrən", en: "Learn more", ru: "Подробнее", tr: "Daha fazla bilgi" },
+  aboutProduct: { az: "Məhsul haqqında", en: "About this product", ru: "О товаре", tr: "Ürün hakkında" },
+  addToCart: { az: "Səbətə əlavə et", en: "Add to cart", ru: "В корзину", tr: "Sepete ekle" },
+  inCart: { az: "Səbətə əlavə olundu", en: "Added to cart", ru: "Добавлено в корзину", tr: "Sepete eklendi" },
   phone: { az: "Telefon", en: "Phone", ru: "Телефон", tr: "Telefon" },
 } satisfies Record<string, Record<Lang, string>>;
 const CAT: Record<string, Record<Lang, [string, string]>> = {

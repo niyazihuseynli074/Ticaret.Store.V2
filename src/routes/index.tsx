@@ -15,6 +15,8 @@ export const Route = createFileRoute("/")({
     { name: "description", content: "Kompüter, telefon, planşet, klaviatura, kamera və saatlar." },
     { property: "og:title", content: "Ticaret Electronics" },
     { property: "og:description", content: "Ən yaxşı elektronika məhsulları bir yerdə." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: Index,
 });
@@ -30,13 +32,13 @@ function Index() {
         {slides.map((s, k) => (
           <img key={s} src={s} alt="" width={1600} height={800} className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${k === i ? "opacity-100" : "opacity-0"}`} />
         ))}
-        <div className="absolute inset-0 bg-background/60" />
-        <div className="relative mx-auto max-w-7xl px-4 py-28">
+        <div className="absolute inset-0 bg-hero-overlay/60" />
+        <div className="relative mx-auto max-w-7xl px-4 py-28 text-hero-foreground">
           <h1 className="text-4xl font-bold md:text-6xl">{t("heroTitle")}</h1>
-          <p className="mt-4 max-w-xl text-lg text-foreground/80">{t("heroText")}</p>
+          <p className="mt-4 max-w-xl text-lg text-hero-foreground/90">{t("heroText")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link to="/mehsullar" className="rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground">{t("seeProducts")}</Link>
-            <Link to="/kalkulyator" className="rounded-md border border-border px-6 py-3 font-semibold">{t("credit")}</Link>
+            <Link to="/kalkulyator" className="rounded-md border border-hero-border px-6 py-3 font-semibold">{t("credit")}</Link>
           </div>
         </div>
       </section>

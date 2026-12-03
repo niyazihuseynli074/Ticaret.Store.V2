@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Product detail pages use the unnested `mehsullar_.$productId` route and resolve items from the shared catalog by ID, so the catalog page cannot hide the detail view.
+- Product descriptions live in a separate catalog data module; use qualitative model information rather than inventing configuration-specific specifications.
+- Hero foreground and overlay use fixed semantic tokens independent of theme, keeping copy directly over photography in both modes.

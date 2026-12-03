@@ -10,6 +10,8 @@ export const Route = createFileRoute("/mehsullar")({
     { name: "description", content: "Telefonlar, planşetlər, kompüterlər, kameralar, klaviaturalar və saatlar." },
     { property: "og:title", content: "Məhsullar — Ticaret Electronics" },
     { property: "og:description", content: "Telefonlar, planşetlər, kompüterlər, kameralar, klaviaturalar və saatlar." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: Products,
 });

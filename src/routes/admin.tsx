@@ -7,6 +7,8 @@ export const Route = createFileRoute("/admin")({
     { name: "description", content: "Admin paneli girişi." },
     { property: "og:title", content: "Admin — Ticaret Electronics" },
     { property: "og:description", content: "Admin paneli girişi." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: Admin,
 });

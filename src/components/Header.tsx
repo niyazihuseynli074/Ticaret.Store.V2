@@ -20,7 +20,7 @@ export function Header() {
   const active = { className: "rounded-md px-3 py-2 text-sm font-medium bg-secondary/70 text-foreground" };
   return (
     <header className="sticky top-0 z-50 border-b border-border/50 bg-background/40 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-4 py-3">
+      <div className="mx-auto flex min-h-24 max-w-7xl items-center justify-between gap-2 px-4 py-5">
         <Link to="/" className="flex min-w-0 items-center gap-2">
           <img src={logoAsset.url} alt="Ticaret Electronics" className="h-10 w-auto shrink-0" />
           <span className="hidden font-display text-xl font-bold sm:inline">Ticaret Electronics</span>
@@ -54,7 +54,7 @@ export function Footer() {
     <footer className="mt-20 border-t border-border py-10 text-sm text-muted-foreground">
       <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 text-center">
         <p className="flex items-center gap-2"><MapPin className="h-4 w-4 text-primary" />{t("address")}</p>
-        <a href="tel:+994613624794" className="flex items-center gap-2 hover:text-foreground"><Phone className="h-4 w-4 text-primary" />{t("phone")}: +994 61 362 47 94</a>
+        <a href="tel:+994513624794" className="flex items-center gap-2 hover:text-foreground"><Phone className="h-4 w-4 text-primary" />{t("phone")}: +994 51 362 47 94</a>
         <p>© 2026 Ticaret Electronics</p>
       </div>
     </footer>

@@ -1,10 +1,12 @@
-import { Heart, ShoppingCart } from "lucide-react";
+import { ArrowUpRight, Heart, ShoppingCart } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { Button } from "@/components/ui/button";
 import { azn, type Product } from "@/data/products";
 import { useShop } from "@/lib/shop";
 import { usePrefs } from "@/lib/prefs";
 export function ProductCard({ p }: { p: Product }) {
   const { fav, cart, toggleFav, addCart } = useShop();
-  const { cat } = usePrefs();
+  const { cat, t } = usePrefs();
   const isFav = fav.includes(p.id);
   const inCart = cart.includes(p.id);
   const btn = "grid h-9 w-9 place-items-center rounded-full border border-border bg-background/80 backdrop-blur transition hover:scale-110";
@@ -24,6 +26,9 @@ export function ProductCard({ p }: { p: Product }) {
         <p className="text-xs uppercase tracking-wider text-muted-foreground">{cat(p.category)}</p>
         <h3 className="mt-1 text-sm font-semibold sm:text-base">{p.name}</h3>
         <p className="mt-2 text-lg font-bold">{azn(p.price)}</p>
+        <Button asChild variant="outline" className="mt-4 w-full gap-1 px-2 text-xs sm:text-sm">
+          <Link to="/mehsullar/$productId" params={{ productId: String(p.id) }}>{t("details")}<ArrowUpRight /></Link>
+        </Button>
       </div>
     </div>
   );

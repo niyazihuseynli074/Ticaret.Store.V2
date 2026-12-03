@@ -5,6 +5,8 @@ export const Route = createFileRoute("/haqqimizda")({
     { name: "description", content: "Ticaret Electronics haqqında məlumat." },
     { property: "og:title", content: "Haqqımızda — Ticaret Electronics" },
     { property: "og:description", content: "Ticaret Electronics haqqında məlumat." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: () => (
     <div className="mx-auto max-w-3xl px-4 py-20">
