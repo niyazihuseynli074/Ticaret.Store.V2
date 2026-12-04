@@ -21,7 +21,7 @@ export function ProductCard({ p }: { p: Product }) {
         </button>
       </div>
       <img src={p.image} alt={p.name} loading="lazy" decoding="async" width={800} height={600}
-        className="aspect-square w-full bg-secondary object-contain p-3" />
+        className="aspect-square w-full bg-secondary object-cover" />
       <div className="p-3 sm:p-4">
         <p className="text-xs uppercase tracking-wider text-muted-foreground">{cat(p.category)}</p>
         <h3 className="mt-1 text-sm font-semibold sm:text-base">{p.name}</h3>

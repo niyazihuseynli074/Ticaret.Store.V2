@@ -25,13 +25,18 @@ export const Route = createFileRoute("/mehsullar_/$productId")({
     ] };
   },
   component: ProductDetails,
-  notFoundComponent: () => (
-    <div className="mx-auto max-w-7xl px-4 py-16">
-      <h1 className="text-3xl font-bold">Məhsul tapılmadı</h1>
-      <Button asChild variant="outline" className="mt-6"><Link to="/mehsullar"><ArrowLeft />Məhsullara qayıt</Link></Button>
-    </div>
-  ),
+  notFoundComponent: NotFound,
 });
+
+function NotFound() {
+  const { t } = usePrefs();
+  return (
+    <div className="mx-auto max-w-7xl px-4 py-16">
+      <h1 className="text-3xl font-bold">{t("notFound")}</h1>
+      <Button asChild variant="outline" className="mt-6"><Link to="/mehsullar"><ArrowLeft />{t("backToProducts")}</Link></Button>
+    </div>
+  );
+}
 
 function ProductDetails() {
   const { productId } = Route.useParams();
@@ -46,7 +51,7 @@ function ProductDetails() {
     <div className="mx-auto max-w-7xl px-4 py-8 sm:py-12">
       <Button asChild variant="ghost" className="mb-6 px-0"><Link to="/mehsullar"><ArrowLeft />{t("products")}</Link></Button>
       <div className="grid items-start gap-8 md:grid-cols-2 md:gap-12">
-        <img src={product.image} alt={product.name} width={800} height={600} className="aspect-square w-full rounded-lg bg-secondary object-contain p-6" />
+        <img src={product.image} alt={product.name} width={800} height={600} className="aspect-square w-full rounded-lg bg-secondary object-cover" />
         <div className="min-w-0 md:pt-6">
           <p className="text-sm text-muted-foreground">{cat(product.category)}</p>
           <h1 className="mt-3 break-words font-display text-3xl font-bold sm:text-4xl">{product.name}</h1>
