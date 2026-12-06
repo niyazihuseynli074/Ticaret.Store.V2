@@ -41,7 +41,7 @@ function NotFound() {
 function ProductDetails() {
   const { productId } = Route.useParams();
   const product = findProduct(productId);
-  const { t, cat } = usePrefs();
+  const { t, cat, lang } = usePrefs();
   const { fav, cart, addCart, toggleFav } = useShop();
   if (!product) throw notFound();
   const inCart = cart.includes(product.id);
@@ -56,7 +56,7 @@ function ProductDetails() {
           <p className="text-sm text-muted-foreground">{cat(product.category)}</p>
           <h1 className="mt-3 break-words font-display text-3xl font-bold sm:text-4xl">{product.name}</h1>
           <p className="mt-6 text-3xl font-bold">{azn(product.price)}</p>
-          <p lang="az" className="mt-6 text-base leading-8 text-muted-foreground">{productDescription(product)[0]}</p>
+          <p lang={lang} className="mt-6 text-base leading-8 text-muted-foreground">{productDescription(product, lang)[0]}</p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button onClick={() => addCart(product.id)} className="max-w-full"><ShoppingCart />{inCart ? t("inCart") : t("addToCart")}</Button>
             <Button variant="outline" size="icon" aria-label="Favorilər" aria-pressed={favorite} onClick={() => toggleFav(product.id)}><Heart className={favorite ? "fill-destructive text-destructive" : ""} /></Button>
@@ -66,8 +66,8 @@ function ProductDetails() {
       </div>
       <section className="mt-12 border-t border-border pt-8 sm:mt-16">
         <h2 className="font-display text-2xl font-bold">{t("aboutProduct")}</h2>
-        <div lang="az" className="mt-6 max-w-4xl space-y-5 text-base leading-8 text-muted-foreground">
-          {productDescription(product).slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <div lang={lang} className="mt-6 max-w-4xl space-y-6 text-base leading-8 text-muted-foreground">
+          {productDescription(product, lang).slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </section>
     </div>

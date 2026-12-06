@@ -28,9 +28,9 @@ export function Header() {
     <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-destructive px-1 text-xs font-bold text-destructive-foreground">{n}</span>
   ) : null;
 
-  const linkCls = "rounded-md px-2 py-2 text-sm font-medium text-muted-foreground hover:text-foreground lg:px-3";
-  const active = { className: "rounded-md px-2 py-2 text-sm font-medium bg-secondary/70 text-foreground lg:px-3" };
-  const rowCls = "flex w-full items-center justify-between rounded-md px-4 py-3 text-base font-medium text-muted-foreground hover:bg-secondary/60 hover:text-foreground";
+  const linkCls = "border-b-2 border-transparent px-2 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground lg:px-3";
+  const active = { className: "border-b-2 border-action px-2 py-2 text-sm font-medium text-foreground lg:px-3" };
+  const rowCls = "flex w-full items-center justify-between border-b-2 border-transparent px-4 py-3 text-base font-medium text-muted-foreground hover:bg-secondary/60 hover:text-foreground";
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/50 bg-background/40 backdrop-blur-md">
@@ -82,7 +82,7 @@ export function Header() {
                   onClick={() => setOpen(false)}
                   activeOptions={{ exact: true }}
                   className={rowCls}
-                  activeProps={{ className: `${rowCls} bg-secondary/70 text-foreground` }}
+                  activeProps={{ className: "flex w-full items-center justify-between border-b-2 border-action px-4 py-3 text-base font-medium text-foreground" }}
                   style={{
                     transform: open ? "translateY(0)" : "translateY(-10px)",
                     opacity: open ? 1 : 0,

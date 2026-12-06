@@ -26,7 +26,7 @@ export function ProductCard({ p }: { p: Product }) {
         <p className="text-xs uppercase tracking-wider text-muted-foreground">{cat(p.category)}</p>
         <h3 className="mt-1 text-sm font-semibold sm:text-base">{p.name}</h3>
         <p className="mt-2 text-lg font-bold">{azn(p.price)}</p>
-        <Button asChild variant="outline" className="mt-4 w-full gap-1 px-2 text-xs sm:text-sm">
+        <Button asChild variant="action" className="mt-4 w-full gap-1 px-2 text-xs sm:text-sm">
           <Link to="/mehsullar/$productId" params={{ productId: String(p.id) }}>{t("details")}<ArrowUpRight /></Link>
         </Button>
       </div>

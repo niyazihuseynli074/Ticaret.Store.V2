@@ -1,6 +1,31 @@
 import { products, type Product } from "@/data/products";
+import { productReading, productCategoryLabels } from "@/data/product-reading";
+import type { Lang } from "@/lib/prefs";
 
 const introductions: Record<number, string> = {
+  43: "iPhone 15 Apple ekosistemində ünsiyyət, foto və gündəlik tətbiqlər üçün smartfondur. Mövcud Apple cihazları ilə istifadə və konkret yaddaş variantı seçim zamanı nəzərə alınmalıdır.",
+  44: "Samsung Galaxy S24 Ultra Galaxy S ailəsinin böyük ekran və yaradıcı istifadə istiqamətinə yönəlmiş smartfonudur. Qeyd aparmaq, mobil iş və çəkiliş üçün seçərkən konkret versiyanın imkanlarını yoxlayın.",
+  45: "Xiaomi Redmi Note 13 Pro gündəlik mobil ünsiyyət, sosial şəbəkə və multimedia üçün Redmi Note ailəsindən smartfondur. Müxtəlif regional və şəbəkə versiyalarını bir-birindən ayırmaq vacibdir.",
+  46: "Nothing Phone 2a fərqli gövdə dizaynı və Android proqram mühiti ilə seçilən smartfondur. Gündəlik tətbiqlər, ünsiyyət və foto istifadəsi üçün nəzərdən keçirilə bilər.",
+  47: "iPad mini Apple-ın daşınma rahatlığını önə çəkən kompakt planşet ailəsidir. Oxu, səyahət və qeydlər üçün seçərkən nəsli və stilus uyğunluğunu yoxlayın.",
+  48: "Samsung Galaxy Tab S9 FE dərs, qeydlər və multimedia üçün Galaxy planşet ailəsinin modelidir. Aksesuar və tətbiq uyğunluğu konkret variant üzrə dəqiqləşdirilməlidir.",
+  49: "Lenovo Tab M11 gündəlik oxu, dərs materialları və video izləmək üçün Android planşetidir. Yaddaş, bağlantı və qutunun tərkibi seçim zamanı yoxlanmalıdır.",
+  50: "OnePlus Pad geniş ekranlı Android planşet ailəsidir. Paralel tətbiqlər, məzmun izləmə və mobil iş üçün seçərkən klaviatura və stilus uyğunluğunu nəzərə alın.",
+  51: "HP Envy x360 çevrilən ekran quruluşuna yönəlmiş noutbuk ailəsidir. Sənədlər və yaradıcı işlər üçün seçərkən konkret konfiqurasiyanın proqramlarınıza uyğunluğunu yoxlayın.",
+  52: "Dell Inspiron 15 gündəlik iş, təhsil və ev istifadəsi üçün noutbuk ailəsidir. Prosessor, yaddaş və ekran variantları modelin tam koduna görə fərqlənə bilər.",
+  53: "Asus Zenbook 14 mobil iş və daşınma rahatlığına yönəlmiş noutbuk seriyasıdır. İş və dərs üçün seçərkən ekran, portlar və əməliyyat sistemi uyğunluğunu yoxlayın.",
+  54: "MSI Katana 15 oyun və resurs tələb edən proqramlar üçün noutbuk ailəsidir. Oyunlarınızın tələblərini konkret prosessor və videokart variantı ilə müqayisə edin.",
+  55: "Canon EOS R8 Canon RF obyektiv sisteminə aid güzgüsüz kameradır. Portret, səyahət və video layihələri üçün obyektiv və aksesuar dəsti ayrıca qiymətləndirilməlidir.",
+  56: "Sony ZV-E10 məzmun hazırlamaq və gündəlik video çəkmək üçün nəzərdən keçirilən dəyişən obyektivli kameradır. Obyektiv, mikrofon və çəkiliş dəstinin tərkibini dəqiqləşdirin.",
+  57: "Panasonic Lumix S5 II foto və video layihələri üçün Lumix güzgüsüz kamera ailəsinin modelidir. Çəkiliş planınıza görə obyektiv sistemi və əlavə avadanlıq seçimini nəzərə alın.",
+  58: "Logitech G Pro X oyun yönümlü klaviatura ailəsidir. Eyni ad altında fərqli ölçü və bağlantı variantları olduğundan konkret modeli dəqiqləşdirin.",
+  59: "Corsair K70 oyun və intensiv yazı üçün mexaniki klaviatura seriyasıdır. Açar növü, düymə düzülüşü və ölçü versiyaya görə dəyişə bilər.",
+  60: "Razer Huntsman Mini kompakt oyun klaviaturasıdır. İş masasında az yer tutması ilə yanaşı bəzi düymələrin kombinasiya ilə istifadəsi seçim zamanı nəzərə alınmalıdır.",
+  61: "Royal Kludge RK84 kompakt mexaniki klaviatura ailəsidir. Yazı hissi, açar variantı və kompüterinizlə bağlantı uyğunluğu yoxlanmalıdır.",
+  62: "Samsung Galaxy Watch6 gündəlik bildiriş və fəaliyyət izləməsi üçün Galaxy ağıllı saatıdır. Telefonunuzla və istifadə etdiyiniz tətbiqlərlə uyğunluğunu dəqiqləşdirin.",
+  63: "Garmin Venu 3 gündəlik həyat və idman fəaliyyətləri üçün Garmin saat ailəsinin modelidir. Biləyə uyğun ölçü və ehtiyac duyduğunuz fəaliyyət rejimlərini nəzərə alın.",
+  64: "Amazfit Balance gündəlik bildirişlər və fəaliyyət izləməsi üçün ağıllı saatdır. Telefonla tətbiq uyğunluğu və istifadə edəcəyiniz rejimlər seçimə təsir edir.",
+  65: "Xiaomi Watch S3 gündəlik istifadə və məşq izləməsi üçün ağıllı saat ailəsinin modelidir. Regional versiya, tətbiq uyğunluğu və qayış seçimi alışdan əvvəl yoxlanmalıdır.",
   1: "MacBook Pro 14 Apple ekosistemində peşəkar iş və yaradıcı layihələr üçün nəzərdə tutulan noutbuk ailəsidir. Foto emalı, proqramlaşdırma və video ilə işləyən istifadəçilər üçün bu modeldə əsas seçim meyarı prosessor və yaddaş konfiqurasiyasıdır.",
   2: "Dell XPS 15 böyük ekranlı, iş və şəxsi istifadəni bir araya gətirən noutbuk seriyasıdır. Sənədlər, yaradıcı layihələr və bir neçə proqramla paralel işləmək istəyənlər seçim zamanı ekran və qrafik konfiqurasiyasına diqqət yetirməlidirlər.",
   3: "HP Pavilion Desktop ev və ofisdə sabit iş masası qurmaq üçün masaüstü kompüter seçimidir. Ayrıca monitor, klaviatura və digər avadanlıqla iş mühitini ehtiyacınıza uyğun təşkil etmək mümkündür.",
@@ -76,10 +101,18 @@ export function findProduct(id: string) {
   return products.find((product) => String(product.id) === id);
 }
 
-export function productDescription(product: Product): string[] {
+export function productDescription(product: Product, lang: Lang = "az"): string[] {
+  const index = ["Telefon", "Planşet", "Kompüter", "Kamera", "Klaviatura", "Saat"].indexOf(product.category);
+  const label = productCategoryLabels[lang][index] ?? product.category;
+  const localizedIntro = {
+    az: introductions[product.id] ?? `${product.name} ${label} kateqoriyasında təqdim olunur.`,
+    en: `${product.name} is a ${label} in our catalog. Consider this model in relation to your daily tasks, existing devices and intended projects. The exact generation, configuration and package should be confirmed before purchase.`,
+    ru: `${product.name} — ${label} в нашем каталоге. Оценивайте эту модель с учётом повседневных задач, имеющихся устройств и будущих проектов. Точное поколение, конфигурацию и комплект следует уточнить до покупки.`,
+    tr: `${product.name}, kataloğumuzdaki ${label} seçeneklerinden biridir. Bu modeli günlük işleriniz, mevcut cihazlarınız ve planladığınız projelerle birlikte değerlendirin. Satın almadan önce nesli, yapılandırmayı ve kutu içeriğini doğrulayın.`,
+  }[lang];
   return [
-    introductions[product.id] ?? `${product.name} ${product.category.toLocaleLowerCase("az")} kateqoriyasında təqdim olunur.`,
-    ...(guides[product.category] ?? []),
-    `${product.name} seçərkən sizə lazım olan variantı və komplektasiyanı mağaza ilə dəqiqləşdirin. Məhsulun yaddaş, rəng, nəsil və dəst seçimləri haqqında məlumat almaq üçün Ticaret Electronics ilə əlaqə saxlaya bilərsiniz. Bu səhifədə model haqqında ümumi məlumat verilir; konkret satış variantının xüsusiyyətləri alışdan əvvəl təsdiqlənməlidir.`,
+    localizedIntro,
+    ...(lang === "az" ? guides[product.category] ?? [] : []),
+    ...productReading[lang],
   ];
 }

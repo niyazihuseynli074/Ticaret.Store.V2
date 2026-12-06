@@ -1,3 +1,26 @@
+import product43 from "@/assets/catalog-product-43.jpg.asset.json";
+import product44 from "@/assets/catalog-product-44.jpg.asset.json";
+import product45 from "@/assets/catalog-product-45.jpg.asset.json";
+import product46 from "@/assets/catalog-product-46.jpg.asset.json";
+import product47 from "@/assets/catalog-product-47.jpg.asset.json";
+import product48 from "@/assets/catalog-product-48.jpg.asset.json";
+import product49 from "@/assets/catalog-product-49.jpg.asset.json";
+import product50 from "@/assets/catalog-product-50.jpg.asset.json";
+import product51 from "@/assets/catalog-product-51.jpg.asset.json";
+import product52 from "@/assets/catalog-product-52.jpg.asset.json";
+import product53 from "@/assets/catalog-product-53.jpg.asset.json";
+import product54 from "@/assets/catalog-product-54.jpg.asset.json";
+import product55 from "@/assets/catalog-product-55.jpg.asset.json";
+import product56 from "@/assets/catalog-product-56.jpg.asset.json";
+import product57 from "@/assets/catalog-product-57.jpg.asset.json";
+import product58 from "@/assets/catalog-product-58.jpg.asset.json";
+import product59 from "@/assets/catalog-product-59.jpg.asset.json";
+import product60 from "@/assets/catalog-product-60.jpg.asset.json";
+import product61 from "@/assets/catalog-product-61.jpg.asset.json";
+import product62 from "@/assets/catalog-product-62.jpg.asset.json";
+import product63 from "@/assets/catalog-product-63.jpg.asset.json";
+import product64 from "@/assets/catalog-product-64.jpg.asset.json";
+import product65 from "@/assets/catalog-product-65.jpg.asset.json";
 import phone1 from "@/assets/product-phone-1.jpg";
 import phone2 from "@/assets/product-phone-2.jpg";
 import phone3 from "@/assets/product-phone-3.jpg";
@@ -109,6 +132,29 @@ export const products: Product[] = [
   { id: 40, name: "Huawei Watch GT 4", category: "Saat", price: 549, image: watch4 },
   { id: 41, name: "Apple Watch SE", category: "Saat", price: 649, image: watch5 },
   { id: 42, name: "Amazfit T-Rex 3", category: "Saat", price: 599, image: watch6 },
+  { id: 43, name: "iPhone 15", category: "Telefon", price: 1699, image: product43.url },
+  { id: 44, name: "Samsung Galaxy S24 Ultra", category: "Telefon", price: 2499, image: product44.url },
+  { id: 45, name: "Xiaomi Redmi Note 13 Pro", category: "Telefon", price: 649, image: product45.url },
+  { id: 46, name: "Nothing Phone 2a", category: "Telefon", price: 799, image: product46.url },
+  { id: 47, name: "iPad mini", category: "Planşet", price: 1199, image: product47.url },
+  { id: 48, name: "Samsung Galaxy Tab S9 FE", category: "Planşet", price: 999, image: product48.url },
+  { id: 49, name: "Lenovo Tab M11", category: "Planşet", price: 399, image: product49.url },
+  { id: 50, name: "OnePlus Pad", category: "Planşet", price: 899, image: product50.url },
+  { id: 51, name: "HP Envy x360", category: "Kompüter", price: 2199, image: product51.url },
+  { id: 52, name: "Dell Inspiron 15", category: "Kompüter", price: 1499, image: product52.url },
+  { id: 53, name: "Asus Zenbook 14", category: "Kompüter", price: 2299, image: product53.url },
+  { id: 54, name: "MSI Katana 15", category: "Kompüter", price: 2799, image: product54.url },
+  { id: 55, name: "Canon EOS R8", category: "Kamera", price: 3299, image: product55.url },
+  { id: 56, name: "Sony ZV-E10", category: "Kamera", price: 1599, image: product56.url },
+  { id: 57, name: "Panasonic Lumix S5 II", category: "Kamera", price: 3999, image: product57.url },
+  { id: 58, name: "Logitech G Pro X", category: "Klaviatura", price: 299, image: product58.url },
+  { id: 59, name: "Corsair K70", category: "Klaviatura", price: 349, image: product59.url },
+  { id: 60, name: "Razer Huntsman Mini", category: "Klaviatura", price: 229, image: product60.url },
+  { id: 61, name: "Royal Kludge RK84", category: "Klaviatura", price: 149, image: product61.url },
+  { id: 62, name: "Samsung Galaxy Watch6", category: "Saat", price: 499, image: product62.url },
+  { id: 63, name: "Garmin Venu 3", category: "Saat", price: 1099, image: product63.url },
+  { id: 64, name: "Amazfit Balance", category: "Saat", price: 449, image: product64.url },
+  { id: 65, name: "Xiaomi Watch S3", category: "Saat", price: 299, image: product65.url },
 ];
 
 export const azn = (n: number) => `${Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")} ₼`;

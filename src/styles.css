@@ -50,6 +50,8 @@
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
+  --color-action: var(--action);
+  --color-action-foreground: var(--action-foreground);
   --color-primary-foreground: var(--primary-foreground);
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -79,6 +81,8 @@
 }
 
 :root {
+  --action: oklch(0.52 0.21 258);
+  --action-foreground: oklch(0.99 0 0);
   --hero-foreground: oklch(0.99 0 0);
   --hero-overlay: oklch(0.12 0.015 250);
   --hero-border: oklch(1 0 0 / 55%);

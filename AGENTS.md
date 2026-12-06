@@ -31,4 +31,5 @@ use the editor.
 
 - Product detail pages use the unnested `mehsullar_.$productId` route and resolve items from the shared catalog by ID, so the catalog page cannot hide the detail view.
 - Product descriptions live in a separate catalog data module; use qualitative model information rather than inventing configuration-specific specifications.
+- Localized long-form store and product reading content lives in browser-safe data modules, keeping page layouts independent of editorial length and language.
 - Hero foreground and overlay use fixed semantic tokens independent of theme, keeping copy directly over photography in both modes.
