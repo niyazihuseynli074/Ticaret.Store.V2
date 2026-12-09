@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { findProduct } from "@/data/product-details";
 import { products } from "@/data/products";
+import { phoneSpecs } from "@/data/phone-specs";
 
 describe("Product detail selection", () => {
   it("adds 23 new products to the existing 42-item catalog", () => {
@@ -19,5 +20,21 @@ describe("Product detail selection", () => {
     expect(findProduct("99999")).toBeUndefined();
     expect(findProduct("5abc")).toBeUndefined();
     expect(findProduct("05")).toBeUndefined();
+  });
+  it("shows the concrete specifications for iPhone 16 Pro", () => {
+    const iphone = findProduct("5");
+    expect(iphone).toBeDefined();
+    if (!iphone) throw new Error("iPhone 16 Pro is missing");
+    expect(phoneSpecs(iphone)).toEqual({ ramGb: 8, storageGb: 128, batteryMah: 3582, screenInches: 6.3, nfc: true });
+  });
+  it("provides specifications for every phone", () => {
+    for (const product of products.filter((item) => item.category === "Telefon")) {
+      expect(phoneSpecs(product), product.name).toBeDefined();
+    }
+  });
+  it("does not add NFC or phone specifications to computers, watches or other categories", () => {
+    for (const product of products.filter((item) => item.category !== "Telefon")) {
+      expect(phoneSpecs(product), product.name).toBeUndefined();
+    }
   });
 });

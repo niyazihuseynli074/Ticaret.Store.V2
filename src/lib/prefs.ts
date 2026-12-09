@@ -55,6 +55,14 @@ const T = {
   colPrice: { az: "Qiymət", en: "Price", ru: "Цена", tr: "Fiyat" },
   notFound: { az: "Məhsul tapılmadı", en: "Product not found", ru: "Товар не найден", tr: "Ürün bulunamadı" },
   backToProducts: { az: "Məhsullara qayıt", en: "Back to products", ru: "Назад к товарам", tr: "Ürünlere dön" },
+  specsTitle: { az: "Texniki xüsusiyyətlər", en: "Technical specifications", ru: "Технические характеристики", tr: "Teknik özellikler" },
+  ram: { az: "Operativ yaddaş (RAM)", en: "Memory (RAM)", ru: "Оперативная память (RAM)", tr: "RAM" },
+  storage: { az: "Daxili yaddaş", en: "Internal storage", ru: "Встроенная память", tr: "Dahili depolama" },
+  battery: { az: "Batareya", en: "Battery", ru: "Аккумулятор", tr: "Batarya" },
+  screen: { az: "Ekran ölçüsü", en: "Screen size", ru: "Размер экрана", tr: "Ekran boyutu" },
+  nfc: { az: "NFC", en: "NFC", ru: "NFC", tr: "NFC" },
+  yes: { az: "Var", en: "Yes", ru: "Есть", tr: "Var" },
+  no: { az: "Yoxdur", en: "No", ru: "Нет", tr: "Yok" },
 } satisfies Record<string, Record<Lang, string>>;
 const CAT: Record<string, Record<Lang, [string, string]>> = {
   Telefon: { az: ["Telefon", "Telefonlar"], en: ["Phone", "Phones"], ru: ["Телефон", "Телефоны"], tr: ["Telefon", "Telefonlar"] },
