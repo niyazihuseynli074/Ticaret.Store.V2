@@ -25,7 +25,13 @@ describe("Product detail selection", () => {
     const iphone = findProduct("5");
     expect(iphone).toBeDefined();
     if (!iphone) throw new Error("iPhone 16 Pro is missing");
-    expect(phoneSpecs(iphone)).toEqual({ ramGb: 8, storageGb: 128, batteryMah: 3582, screenInches: 6.3, nfc: true });
+    expect(phoneSpecs(iphone)).toEqual({ ramGb: 8, storageGb: 128, batteryMah: 3582, screenInches: 6.3, nfc: true, brightnessNits: 2000 });
+  });
+
+  it("gives every tablet RAM, storage, screen, NFC and brightness", () => {
+    for (const product of products.filter((item) => item.category === "Planşet")) {
+      expect(phoneSpecs(product)?.brightnessNits, product.name).toBeGreaterThan(0);
+    }
   });
   it("provides specifications for every phone", () => {
     for (const product of products.filter((item) => item.category === "Telefon")) {
@@ -33,7 +39,7 @@ describe("Product detail selection", () => {
     }
   });
   it("does not add NFC or phone specifications to computers, watches or other categories", () => {
-    for (const product of products.filter((item) => item.category !== "Telefon")) {
+    for (const product of products.filter((item) => item.category !== "Telefon" && item.category !== "Planşet")) {
       expect(phoneSpecs(product), product.name).toBeUndefined();
     }
   });

@@ -64,27 +64,28 @@ function ProductDetails() {
             <Button variant="outline" size="icon" aria-label="Favorilər" aria-pressed={favorite} onClick={() => toggleFav(product.id)}><Heart className={favorite ? "fill-destructive text-destructive" : ""} /></Button>
           </div>
           <Button asChild variant="link" className="mt-4 px-0"><a href="tel:+994513624794"><Phone />+994 51 362 47 94</a></Button>
+          {specifications && (
+            <section aria-labelledby="phone-specifications" className="mt-8 border-t border-border pt-6">
+              <h2 id="phone-specifications" className="font-display text-xl font-bold">{t("specsTitle")}</h2>
+              <dl className="mt-4 flex flex-wrap gap-3">
+                {[
+                  { label: t("ram"), value: `${specifications.ramGb} GB` },
+                  { label: t("storage"), value: `${specifications.storageGb} GB` },
+                  { label: t("battery"), value: `${specifications.batteryMah} mAh` },
+                  { label: t("screen"), value: `${String(specifications.screenInches).replace(".", lang === "en" ? "." : ",")}″` },
+                  { label: t("nfc"), value: t(specifications.nfc ? "yes" : "no") },
+                  { label: t("brightness"), value: `${specifications.brightnessNits} nits` },
+                ].map((spec) => (
+                  <div key={spec.label} className="min-w-32 flex-1 rounded-lg border border-border bg-card px-4 py-3">
+                    <dt className="text-xs text-muted-foreground">{spec.label}</dt>
+                    <dd className="mt-1 font-semibold">{spec.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          )}
         </div>
       </div>
-      {specifications && (
-        <section aria-labelledby="phone-specifications" className="mt-12 rounded-xl border border-border bg-card p-5 sm:p-8">
-          <h2 id="phone-specifications" className="font-display text-2xl font-bold">{t("specsTitle")}</h2>
-          <dl className="mt-6 grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-5">
-            {[
-              { label: t("ram"), value: `${specifications.ramGb} GB` },
-              { label: t("storage"), value: `${specifications.storageGb} GB` },
-              { label: t("battery"), value: `${specifications.batteryMah} mAh` },
-              { label: t("screen"), value: `${String(specifications.screenInches).replace(".", lang === "en" ? "." : ",")}″` },
-              { label: t("nfc"), value: t(specifications.nfc ? "yes" : "no") },
-            ].map((spec) => (
-              <div key={spec.label}>
-                <dt className="text-sm text-muted-foreground">{spec.label}</dt>
-                <dd className="mt-1 text-lg font-semibold">{spec.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      )}
       <section className="mt-12 border-t border-border pt-8 sm:mt-16">
         <h2 className="font-display text-2xl font-bold">{t("aboutProduct")}</h2>
         <div lang={lang} className="mt-6 max-w-4xl space-y-6 text-base leading-8 text-muted-foreground">

@@ -1,4 +1,4 @@
-import type { Lang } from "@/lib/prefs";
+import type { ContentLang } from "@/lib/prefs";
 
 export const aboutSections = {
   "az": [
@@ -129,4 +129,4 @@ export const aboutSections = {
       "Ticaret Electronics’in temel düşüncesi teknolojinin gerçek ihtiyaçlara hizmet etmesidir. Düşünülmüş seçim, açık bilgi ve doğrulanmış uyumluluk yeni cihazı kullanmayı daha rahat hâle getirir. Kataloğu inceleyin, ayrıntılı ürün bilgisini okuyun ve karar vermeden önce sizin için önemli noktaları netleştirin."
     ]
   ]
-} satisfies Record<Lang, [string, string, string][]>;
+} satisfies Record<ContentLang, [string, string, string][]>;

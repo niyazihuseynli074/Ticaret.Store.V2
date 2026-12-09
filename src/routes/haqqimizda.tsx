@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { aboutSections } from "@/data/about";
-import { usePrefs } from "@/lib/prefs";
+import { contentLang, usePrefs } from "@/lib/prefs";
 export const Route = createFileRoute("/haqqimizda")({
   head: () => ({ meta: [
     { title: "Haqqımızda — Ticaret Electronics" },
@@ -24,7 +24,7 @@ function About() {
         ))}
       </div>
       <div className="mt-14 space-y-12" lang={lang}>
-        {aboutSections[lang].map(([title, first, second]) => (
+        {aboutSections[contentLang(lang)].map(([title, first, second]) => (
           <section key={title} className="border-t border-border pt-8">
             <h2 className="font-display text-2xl font-bold">{title}</h2>
             <p className="mt-5 text-base leading-8 text-muted-foreground">{first}</p>

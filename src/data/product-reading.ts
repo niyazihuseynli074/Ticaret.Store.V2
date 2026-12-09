@@ -1,4 +1,4 @@
-import type { Lang } from "@/lib/prefs";
+import type { ContentLang } from "@/lib/prefs";
 export const productReading = {
   "az": [
     "İstifadə məqsədinizi əvvəlcədən müəyyənləşdirin. Cihazdan gün ərzində hansı işlərdə istifadə edəcəyinizi düşünün: dərs, iş, səyahət, yaradıcılıq və ya əyləncə. Bu siyahıda ən çox təkrarlanan işlər əsas seçim meyarınız olmalıdır. Yalnız görünüşə və modelin məşhurluğuna əsaslanmaq əvəzinə cihazın sizin mövcud istifadə vərdişlərinizə uyğunluğunu dəyərləndirin. İstifadə etməyəcəyiniz imkanlara görə seçim etməkdənsə, sizin üçün vacib olan rahatlığı, proqram uyğunluğunu və iş axınını ön plana çıxarın.",
@@ -36,5 +36,5 @@ export const productReading = {
     "Uzun süreli kullanım rahatlığı ortam ve bakıma da bağlıdır. Cihazı aşırı sıcak, toz ve nemden koruyun; temizleme ve saklama kurallarını kılavuzdan kontrol edin. Genel dayanıklılık ifadelerini her koşula izin olarak yorumlamayın. Enerji ve pil önerileri cihaz türüne göre değişir. Uyumlu aksesuar ve önerilen temizleme yöntemlerini kullanmak rastgele çözümlerden daha güvenlidir.",
     "Karar vermeden önce toplam bütçenizi değerlendirin. Cihaz fiyatının yanında gerekli aksesuar, yazılım ve diğer giderleri düşünün. Aylık hesaplayıcı planlamaya yardımcı olabilir ancak gerçek satış ve ödeme koşulları mağazayla doğrulanmalıdır. Mevcut sürümü, kutu içeriğini ve kullanımınıza uygunluğu önceden sorarak son seçiminizi varsayımlar yerine doğrulanmış bilgiye dayandırın."
   ]
-} satisfies Record<Lang, string[]>;
-export const productCategoryLabels = {"az": ["smartfon", "planşet", "kompüter", "kamera", "klaviatura", "ağıllı saat"], "en": ["smartphone", "tablet", "computer", "camera", "keyboard", "smartwatch"], "ru": ["смартфон", "планшет", "компьютер", "камера", "клавиатура", "умные часы"], "tr": ["akıllı telefon", "tablet", "bilgisayar", "kamera", "klavye", "akıllı saat"]} satisfies Record<Lang, string[]>;
+} satisfies Record<ContentLang, string[]>;
+export const productCategoryLabels = {"az": ["smartfon", "planşet", "kompüter", "kamera", "klaviatura", "ağıllı saat"], "en": ["smartphone", "tablet", "computer", "camera", "keyboard", "smartwatch"], "ru": ["смартфон", "планшет", "компьютер", "камера", "клавиатура", "умные часы"], "tr": ["akıllı telefon", "tablet", "bilgisayar", "kamera", "klavye", "akıllı saat"]} satisfies Record<ContentLang, string[]>;

@@ -17,6 +17,7 @@ const langs: { v: Lang; l: string }[] = [
   { v: "en", l: "ENG" },
   { v: "ru", l: "RU" },
   { v: "tr", l: "TR" },
+  { v: "de", l: "DE" },
 ];
 
 export function Header() {

@@ -1,6 +1,6 @@
 import { products, type Product } from "@/data/products";
 import { productReading, productCategoryLabels } from "@/data/product-reading";
-import type { Lang } from "@/lib/prefs";
+import { contentLang, type Lang } from "@/lib/prefs";
 
 const introductions: Record<number, string> = {
   43: "iPhone 15 Apple ekosistemində ünsiyyət, foto və gündəlik tətbiqlər üçün smartfondur. Mövcud Apple cihazları ilə istifadə və konkret yaddaş variantı seçim zamanı nəzərə alınmalıdır.",
@@ -101,7 +101,8 @@ export function findProduct(id: string) {
   return products.find((product) => String(product.id) === id);
 }
 
-export function productDescription(product: Product, lang: Lang = "az"): string[] {
+export function productDescription(product: Product, uiLang: Lang = "az"): string[] {
+  const lang = contentLang(uiLang);
   const index = ["Telefon", "Planşet", "Kompüter", "Kamera", "Klaviatura", "Saat"].indexOf(product.category);
   const label = productCategoryLabels[lang][index] ?? product.category;
   const localizedIntro = {
