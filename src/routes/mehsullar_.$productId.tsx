@@ -64,6 +64,7 @@ function ProductDetails() {
                   { label: t("storage"), value: `${specifications.storageGb} GB` },
                   { label: t("battery"), value: `${specifications.batteryMah} mAh` },
                   { label: t("screen"), value: `${String(specifications.screenInches).replace(".", lang === "en" ? "." : ",")}″` },
+                  { label: t("refreshRate"), value: `${specifications.refreshRateHz} Hz` },
                   { label: t("nfc"), value: t(specifications.nfc ? "yes" : "no") },
                   { label: t("brightness"), value: `${specifications.brightnessNits} nits` },
                 ].map((spec) => (

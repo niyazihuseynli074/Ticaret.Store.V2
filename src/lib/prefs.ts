@@ -63,6 +63,7 @@ const T = {
   storage: { az: "Daxili yaddaş", en: "Internal storage", ru: "Встроенная память", tr: "Dahili depolama" , de: "Interner Speicher" },
   battery: { az: "Batareya", en: "Battery", ru: "Аккумулятор", tr: "Batarya" , de: "Akku" },
   screen: { az: "Ekran ölçüsü", en: "Screen size", ru: "Размер экрана", tr: "Ekran boyutu" , de: "Bildschirmgröße" },
+  refreshRate: { az: "Ekranın yenilənmə tezliyi", en: "Screen refresh rate", ru: "Частота обновления экрана", tr: "Ekran yenileme hızı", de: "Bildwiederholfrequenz" },
   nfc: { az: "NFC", en: "NFC", ru: "NFC", tr: "NFC" , de: "NFC" },
   yes: { az: "Var", en: "Yes", ru: "Есть", tr: "Var" , de: "Ja" },
   brightness: { az: "Parlaqlıq", en: "Brightness", ru: "Яркость", tr: "Parlaklık" , de: "Helligkeit" },

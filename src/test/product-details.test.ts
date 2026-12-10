@@ -25,7 +25,20 @@ describe("Product detail selection", () => {
     const iphone = findProduct("5");
     expect(iphone).toBeDefined();
     if (!iphone) throw new Error("iPhone 16 Pro is missing");
-    expect(phoneSpecs(iphone)).toEqual({ ramGb: 8, storageGb: 128, batteryMah: 3582, screenInches: 6.3, nfc: true, brightnessNits: 2000 });
+    expect(phoneSpecs(iphone)).toEqual({ ramGb: 8, storageGb: 128, batteryMah: 3582, screenInches: 6.3, nfc: true, brightnessNits: 2000, refreshRateHz: 120 });
+  });
+
+  it("provides model-specific screen refresh rates for every phone and tablet", () => {
+    const expected: Record<number, number> = {
+      5: 120, 6: 120, 7: 120, 8: 120, 21: 60, 22: 120, 23: 120, 24: 120,
+      43: 60, 44: 120, 45: 120, 46: 120,
+      9: 60, 10: 120, 11: 60, 25: 120, 26: 144, 27: 60, 28: 120,
+      47: 60, 48: 90, 49: 90, 50: 144,
+    };
+    for (const product of products.filter((item) => item.category === "Telefon" || item.category === "Planşet")) {
+      expect(expected[product.id], product.name).toBeDefined();
+      expect(phoneSpecs(product)?.refreshRateHz, product.name).toBe(expected[product.id]);
+    }
   });
 
   it("gives every tablet RAM, storage, screen, NFC and brightness", () => {
