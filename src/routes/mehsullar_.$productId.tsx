@@ -55,17 +55,8 @@ function ProductDetails() {
       <div className="grid items-start gap-8 md:grid-cols-2 md:gap-12">
         <img src={product.image} alt={product.name} width={800} height={600} className="aspect-square w-full rounded-lg bg-secondary object-cover" />
         <div className="min-w-0 md:pt-6">
-          <p className="text-sm text-muted-foreground">{cat(product.category)}</p>
-          <h1 className="mt-3 break-words font-display text-3xl font-bold sm:text-4xl">{product.name}</h1>
-          <p className="mt-6 text-3xl font-bold">{azn(product.price)}</p>
-          <p lang={lang} className="mt-6 text-base leading-8 text-muted-foreground">{productDescription(product, lang)[0]}</p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button onClick={() => addCart(product.id)} className="max-w-full"><ShoppingCart />{inCart ? t("inCart") : t("addToCart")}</Button>
-            <Button variant="outline" size="icon" aria-label="Favorilər" aria-pressed={favorite} onClick={() => toggleFav(product.id)}><Heart className={favorite ? "fill-destructive text-destructive" : ""} /></Button>
-          </div>
-          <Button asChild variant="link" className="mt-4 px-0"><a href="tel:+994513624794"><Phone />+994 51 362 47 94</a></Button>
           {specifications && (
-            <section aria-labelledby="phone-specifications" className="mt-8 border-t border-border pt-6">
+            <section aria-labelledby="phone-specifications" className="mb-6">
               <h2 id="phone-specifications" className="font-display text-xl font-bold">{t("specsTitle")}</h2>
               <dl className="mt-4 flex flex-wrap gap-3">
                 {[
@@ -84,6 +75,15 @@ function ProductDetails() {
               </dl>
             </section>
           )}
+          <p className="text-sm text-muted-foreground">{cat(product.category)}</p>
+          <h1 className="mt-3 break-words font-display text-3xl font-bold sm:text-4xl">{product.name}</h1>
+          <p className="mt-6 text-3xl font-bold">{azn(product.price)}</p>
+          <p lang={lang} className="mt-6 text-base leading-8 text-muted-foreground">{productDescription(product, lang)[0]}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Button onClick={() => addCart(product.id)} className="max-w-full"><ShoppingCart />{inCart ? t("inCart") : t("addToCart")}</Button>
+            <Button variant="outline" size="icon" aria-label="Favorilər" aria-pressed={favorite} onClick={() => toggleFav(product.id)}><Heart className={favorite ? "fill-destructive text-destructive" : ""} /></Button>
+          </div>
+          <Button asChild variant="link" className="mt-4 px-0"><a href="tel:+994513624794"><Phone />+994 51 362 47 94</a></Button>
         </div>
       </div>
       <section className="mt-12 border-t border-border pt-8 sm:mt-16">
