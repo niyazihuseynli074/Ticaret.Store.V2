@@ -80,7 +80,7 @@ function Login() {
   );
 }
 
-const empty = { name: "", category: categories[0], price: "", description: "", ram: "", storage: "", battery: "", screen: "", hz: "", nits: "", nfc: false };
+const empty = { name: "", category: categories[0] ?? "Telefon", price: "", description: "", ram: "", storage: "", battery: "", screen: "", hz: "", nits: "", nfc: false };
 
 function Panel() {
   const { cat } = usePrefs();

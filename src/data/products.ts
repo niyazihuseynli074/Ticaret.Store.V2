@@ -66,7 +66,7 @@ import watch6 from "@/assets/product-watch-6.jpg";
 
 import type { PhoneSpecs } from "@/data/phone-specs";
 
-export type Product = { id: number | string; name: string; category: string; price: number; image: string; description?: string; specs?: PhoneSpecs };
+export type Product = { id: number | string; name: string; category: string; price: number; image: string; description?: string | undefined; specs?: PhoneSpecs | undefined };
 
 export const categories = ["Telefon", "Planşet", "Kompüter", "Kamera", "Klaviatura", "Saat"];
 export const defaultCategory = "Telefon";
