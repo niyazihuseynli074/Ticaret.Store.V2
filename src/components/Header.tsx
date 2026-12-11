@@ -60,7 +60,6 @@ export function Header() {
           <Link to="/sebet" aria-label="Səbət" className="relative rounded-md p-2 hover:bg-secondary">
             <ShoppingCart className="h-5 w-5" />{badge(cart.length)}
           </Link>
-          <Link to="/admin" className="ml-1 hidden rounded-md bg-primary px-3 py-2 text-sm font-semibold text-primary-foreground hover:opacity-90 md:inline-block lg:px-4">{t("login")}</Link>
           <button
             aria-label="Menyu"
             aria-expanded={open}
@@ -94,18 +93,6 @@ export function Header() {
                   <span className="text-xs text-muted-foreground">{i + 1}</span>
                 </Link>
               ))}
-              <Link
-                to="/admin"
-                onClick={() => setOpen(false)}
-                className="mt-2 flex w-full items-center justify-center rounded-md bg-primary px-4 py-3 text-center text-base font-semibold text-primary-foreground"
-                style={{
-                  transform: open ? "translateY(0)" : "translateY(-10px)",
-                  opacity: open ? 1 : 0,
-                  transition: `transform 300ms ease-out ${open ? 240 : 0}ms, opacity 220ms ease-out ${open ? 240 : 0}ms`,
-                }}
-              >
-                {t("login")}
-              </Link>
             </div>
           </nav>
         </div>

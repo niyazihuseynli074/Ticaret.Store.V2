@@ -106,10 +106,10 @@ export function productDescription(product: Product, uiLang: Lang = "az"): strin
   const index = ["Telefon", "Planşet", "Kompüter", "Kamera", "Klaviatura", "Saat"].indexOf(product.category);
   const label = productCategoryLabels[lang][index] ?? product.category;
   const localizedIntro = {
-    az: introductions[product.id] ?? `${product.name} ${label} kateqoriyasında təqdim olunur.`,
-    en: `${product.name} is a ${label} in our catalog. Consider this model in relation to your daily tasks, existing devices and intended projects. The exact generation, configuration and package should be confirmed before purchase.`,
-    ru: `${product.name} — ${label} в нашем каталоге. Оценивайте эту модель с учётом повседневных задач, имеющихся устройств и будущих проектов. Точное поколение, конфигурацию и комплект следует уточнить до покупки.`,
-    tr: `${product.name}, kataloğumuzdaki ${label} seçeneklerinden biridir. Bu modeli günlük işleriniz, mevcut cihazlarınız ve planladığınız projelerle birlikte değerlendirin. Satın almadan önce nesli, yapılandırmayı ve kutu içeriğini doğrulayın.`,
+    az: product.description ?? (typeof product.id === "number" ? introductions[product.id] : undefined) ?? `${product.name} ${label} kateqoriyasında təqdim olunur.`,
+    en: product.description ?? `${product.name} is a ${label} in our catalog. Consider this model in relation to your daily tasks, existing devices and intended projects. The exact generation, configuration and package should be confirmed before purchase.`,
+    ru: product.description ?? `${product.name} — ${label} в нашем каталоге. Оценивайте эту модель с учётом повседневных задач, имеющихся устройств и будущих проектов. Точное поколение, конфигурацию и комплект следует уточнить до покупки.`,
+    tr: product.description ?? `${product.name}, kataloğumuzdaki ${label} seçeneklerinden biridir. Bu modeli günlük işleriniz, mevcut cihazlarınız ve planladığınız projelerle birlikte değerlendirin. Satın almadan önce nesli, yapılandırmayı ve kutu içeriğini doğrulayın.`,
   }[lang];
   return [
     localizedIntro,

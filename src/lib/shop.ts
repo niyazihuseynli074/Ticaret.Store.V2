@@ -1,5 +1,6 @@
+type Id = number | string;
 import { useSyncExternalStore } from "react";
-type State = { fav: number[]; cart: number[] };
+type State = { fav: Id[]; cart: Id[] };
 let state: State = { fav: [], cart: [] };
 let loaded = false;
 const subs = new Set<() => void>();
@@ -14,8 +15,8 @@ export function useShop() {
   const s = useSyncExternalStore((f) => { load(); subs.add(f); f(); return () => subs.delete(f); }, () => state, () => empty);
   return {
     ...s,
-    toggleFav: (id: number) => set({ ...state, fav: state.fav.includes(id) ? state.fav.filter((x) => x !== id) : [...state.fav, id] }),
-    addCart: (id: number) => set({ ...state, cart: [...state.cart, id] }),
-    removeCart: (id: number) => { const i = state.cart.indexOf(id); if (i >= 0) set({ ...state, cart: state.cart.filter((_, j) => j !== i) }); },
+    toggleFav: (id: Id) => set({ ...state, fav: state.fav.includes(id) ? state.fav.filter((x) => x !== id) : [...state.fav, id] }),
+    addCart: (id: Id) => set({ ...state, cart: [...state.cart, id] }),
+    removeCart: (id: Id) => { const i = state.cart.indexOf(id); if (i >= 0) set({ ...state, cart: state.cart.filter((_, j) => j !== i) }); },
   };
 }

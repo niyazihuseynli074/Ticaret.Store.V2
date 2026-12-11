@@ -6,10 +6,11 @@ import { findProduct, productDescription } from "@/data/product-details";
 import { phoneSpecs } from "@/data/phone-specs";
 import { usePrefs } from "@/lib/prefs";
 import { useShop } from "@/lib/shop";
+import { useCatalog, useCatalogLoaded } from "@/lib/catalog";
 
 export const Route = createFileRoute("/mehsullar_/$productId")({
   beforeLoad: ({ params }) => {
-    if (!findProduct(params.productId)) throw notFound();
+    if (/^\d+$/.test(params.productId) && !findProduct(params.productId)) throw notFound();
   },
   head: ({ params }) => {
     const product = findProduct(params.productId);
@@ -41,10 +42,12 @@ function NotFound() {
 
 function ProductDetails() {
   const { productId } = Route.useParams();
-  const product = findProduct(productId);
+  const catalog = useCatalog();
+  const loaded = useCatalogLoaded();
+  const product = catalog.find((p) => String(p.id) === productId);
   const { t, cat, lang } = usePrefs();
   const { fav, cart, addCart, toggleFav } = useShop();
-  if (!product) throw notFound();
+  if (!product) return loaded ? <NotFound /> : <div className="mx-auto max-w-7xl px-4 py-16" />;
   const inCart = cart.includes(product.id);
   const favorite = fav.includes(product.id);
   const specifications = phoneSpecs(product);

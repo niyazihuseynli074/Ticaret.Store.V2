@@ -64,7 +64,9 @@ import watch4 from "@/assets/product-watch-4.jpg";
 import watch5 from "@/assets/product-watch-5.jpg";
 import watch6 from "@/assets/product-watch-6.jpg";
 
-export type Product = { id: number; name: string; category: string; price: number; image: string };
+import type { PhoneSpecs } from "@/data/phone-specs";
+
+export type Product = { id: number | string; name: string; category: string; price: number; image: string; description?: string; specs?: PhoneSpecs };
 
 export const categories = ["Telefon", "Planşet", "Kompüter", "Kamera", "Klaviatura", "Saat"];
 export const defaultCategory = "Telefon";

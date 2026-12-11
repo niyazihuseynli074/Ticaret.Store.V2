@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Search } from "lucide-react";
-import { categories, products } from "@/data/products";
+import { categories } from "@/data/products";
+import { useCatalog } from "@/lib/catalog";
 import { ProductGrid } from "@/components/ProductGrid";
 import { usePrefs } from "@/lib/prefs";
 export const Route = createFileRoute("/mehsullar")({
@@ -16,6 +17,7 @@ export const Route = createFileRoute("/mehsullar")({
   component: Products,
 });
 function Products() {
+  const products = useCatalog();
   const [q, setQ] = useState("");
   const { t, cat: cl } = usePrefs();
   const [cat, setCat] = useState<string>("Hamısı");

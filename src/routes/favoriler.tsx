@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { products } from "@/data/products";
+import { useCatalog } from "@/lib/catalog";
 import { ProductCard } from "@/components/ProductCard";
 import { useShop } from "@/lib/shop";
 import { usePrefs } from "@/lib/prefs";
@@ -15,6 +15,7 @@ export const Route = createFileRoute("/favoriler")({
   component: Page,
 });
 function Page() {
+  const products = useCatalog();
   const { fav } = useShop();
   const { t } = usePrefs();
   const list = products.filter((p) => fav.includes(p.id));

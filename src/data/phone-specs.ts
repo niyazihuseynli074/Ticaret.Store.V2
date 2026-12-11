@@ -41,6 +41,8 @@ const tabletSpecs: Record<number, PhoneSpecs> = {
 };
 
 export function phoneSpecs(product: Product): PhoneSpecs | undefined {
+  if (product.specs) return product.specs;
+  if (typeof product.id !== "number") return undefined;
   if (product.category === "Telefon") return specs[product.id];
   if (product.category === "Planşet") return tabletSpecs[product.id];
   return undefined;

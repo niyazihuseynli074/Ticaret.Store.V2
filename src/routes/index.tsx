@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { categories, products } from "@/data/products";
+import { categories } from "@/data/products";
+import { useCatalog } from "@/lib/catalog";
 import { ProductGrid } from "@/components/ProductGrid";
 import { usePrefs } from "@/lib/prefs";
 import computer from "@/assets/hero-computer.jpg";
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 function Index() {
+  const products = useCatalog();
   const [i, setI] = useState(0);
   const { t, cat: cl } = usePrefs();
   const [cat, setCat] = useState<string>("Hamısı");

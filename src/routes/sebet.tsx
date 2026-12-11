@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Trash2 } from "lucide-react";
-import { azn, products } from "@/data/products";
+import { azn } from "@/data/products";
+import { useCatalog } from "@/lib/catalog";
 import { useShop } from "@/lib/shop";
 import { usePrefs } from "@/lib/prefs";
 export const Route = createFileRoute("/sebet")({
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/sebet")({
   component: Page,
 });
 function Page() {
+  const products = useCatalog();
   const { cart, removeCart } = useShop();
   const { t } = usePrefs();
   const items = products.map((p) => ({ p, q: cart.filter((x) => x === p.id).length })).filter((i) => i.q > 0);
