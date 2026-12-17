@@ -1,4 +1,5 @@
 import { products, type Product } from "@/data/products";
+import { productNotes } from "@/data/product-notes";
 import { productReading, productCategoryLabels } from "@/data/product-reading";
 import { contentLang, type Lang } from "@/lib/prefs";
 

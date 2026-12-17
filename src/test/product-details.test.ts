@@ -6,7 +6,7 @@ import { phoneSpecs } from "@/data/phone-specs";
 describe("Product detail selection", () => {
   it("adds 23 new products to the existing 42-item catalog", () => {
     expect(products).toHaveLength(65);
-    const additions = products.filter((product) => product.id >= 43);
+    const additions = products.filter((product) => typeof product.id === "number" && product.id >= 43);
     expect(additions).toHaveLength(23);
     expect(new Set(additions.map((product) => product.image)).size).toBe(23);
     expect(new Set(products.map((product) => product.id)).size).toBe(65);
