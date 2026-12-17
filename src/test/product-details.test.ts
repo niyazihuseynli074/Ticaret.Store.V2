@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { findProduct } from "@/data/product-details";
+import { findProduct, productDescription } from "@/data/product-details";
 import { products } from "@/data/products";
 import { phoneSpecs } from "@/data/phone-specs";
 
@@ -36,6 +36,7 @@ describe("Product detail selection", () => {
       47: 60, 48: 90, 49: 90, 50: 144,
     };
     for (const product of products.filter((item) => item.category === "Telefon" || item.category === "Planşet")) {
+      if (typeof product.id !== "number") throw new Error(`${product.name} must have a static numeric ID`);
       expect(expected[product.id], product.name).toBeDefined();
       expect(phoneSpecs(product)?.refreshRateHz, product.name).toBe(expected[product.id]);
     }

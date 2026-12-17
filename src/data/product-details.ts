@@ -112,8 +112,16 @@ export function productDescription(product: Product, uiLang: Lang = "az"): strin
     ru: product.description ?? `${product.name} — ${label} в нашем каталоге. Оценивайте эту модель с учётом повседневных задач, имеющихся устройств и будущих проектов. Точное поколение, конфигурацию и комплект следует уточнить до покупки.`,
     tr: product.description ?? `${product.name}, kataloğumuzdaki ${label} seçeneklerinden biridir. Bu modeli günlük işleriniz, mevcut cihazlarınız ve planladığınız projelerle birlikte değerlendirin. Satın almadan önce nesli, yapılandırmayı ve kutu içeriğini doğrulayın.`,
   }[lang];
+  const modelNote = typeof product.id === "number" ? productNotes[product.id] : undefined;
+  const modelReading = {
+    az: modelNote ?? `${product.name} üçün bu təsvir satışdakı konkret məhsula əsasən əlavə olunub. İstifadə məqsədinizi, mövcud cihazlarınızla uyğunluğu və lazım olan aksesuarları bu model üzrə ayrıca qiymətləndirin.`,
+    en: `${product.name} has its own model-specific guidance in this section. Assess your intended use, compatibility with your existing devices and any accessories you may need for this particular model.`,
+    ru: `Для ${product.name} в этом разделе приведены отдельные рекомендации по модели. Оцените intended use, совместимость с имеющимися устройствами и необходимые аксессуары именно для этой модели.`,
+    tr: `${product.name} için bu bölümde modele özel bilgiler sunulur. Kullanım amacınızı, mevcut cihazlarınızla uyumluluğu ve bu model için gerekebilecek aksesuarları ayrıca değerlendirin.`,
+  }[lang];
   return [
     localizedIntro,
+    modelReading,
     ...(lang === "az" ? guides[product.category] ?? [] : []),
     ...productReading[lang],
   ];
